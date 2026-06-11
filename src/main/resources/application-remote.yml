@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    # ⚠️ 注意：请把 100.x.y.z 替换为你自己电脑 Tailscale 的实际 IP 地址
+    url: jdbc:mysql://100.85.88.97/personal_helper?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf-8
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver

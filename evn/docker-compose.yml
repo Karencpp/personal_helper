@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: group_experiment_mysql
+    ports:
+      - "0.0.0.0:3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: personal_helper
+      TZ: Asia/Shanghai
+    volumes:
+      # 【核心修改】这里不再写死 D 盘路径，而是使用 Docker 托管的数据卷
+      - mysql_data:/var/lib/mysql
+    command:
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    restart: unless-stopped
+
+# 声明这个托管的数据卷
+volumes:
+  mysql_data:
